@@ -1,0 +1,17 @@
+{
+	"name": "mini-product-service",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"start": "bun run index.ts",
+		"typecheck": "tsc --noEmit",
+		"test": "bun test",
+		"lint": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.9",
+		"@types/bun": "latest",
+		"typescript": "^7.0.2"
+	}
+}

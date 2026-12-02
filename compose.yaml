@@ -1,0 +1,56 @@
+services:
+  # API yang menyajikan daftar produk di port 3000.
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Alamat database menggunakan nama service di bawah: db.
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: toko
+      DB_USER: toko_app
+      # Password bisa diatur lewat environment; nilai setelah ":-" adalah default lokal.
+      DB_PASSWORD: ${DB_PASSWORD:-toko_password}
+      # Hanya untuk jaringan Compose lokal; gunakan TLS di production.
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./index.ts
+          target: /app/index.ts
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./bun.lock
+
+  # Database MySQL untuk menyimpan produk.
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: toko
+      MYSQL_USER: toko_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:-toko_password}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mysqladmin ping -h 127.0.0.1 -u root
+          -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    volumes:
+      # Data tetap tersimpan saat container dihentikan.
+      - mysql_data:/var/lib/mysql
+      # Script ini dijalankan MySQL saat volume pertama kali dibuat.
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+
+# Volume persisten milik database.
+volumes:
+  mysql_data:
