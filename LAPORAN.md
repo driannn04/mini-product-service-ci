@@ -1,6 +1,6 @@
 # Laporan Pertemuan 11 - GitHub Actions (CI)
 
-Repository: ISI_TAUTAN_REPO_GITHUB_ANDA
+Repository: https://github.com/driannn04/mini-product-service-ci
 
 ## Workflow
 
