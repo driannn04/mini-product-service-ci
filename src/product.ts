@@ -16,3 +16,5 @@ export function formatRupiah(amount: number): string {
 export function isInStock(product: Product): boolean {
 	return product.stock > 0;
 }
+
+const   productName="Keyboard"
