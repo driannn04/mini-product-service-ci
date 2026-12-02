@@ -11,20 +11,20 @@ checkout -> setup-bun -> `bun ci` -> `bun run typecheck` -> `bun test` -> `bun r
 
 Format: gejala -> bukti -> penyebab -> perubahan -> hasil ulang.
 
-### Kasus 1 - Test gagal (commit c80b83a, diperbaiki revert 0c81b69)
+### Kasus 1 - Test gagal (commit 10df91c, diperbaiki revert 914d55b)
 
 - Gejala: step "Jalankan pengujian" merah.
 - Bukti: test `total mengalikan harga dan jumlah`, `Expected: 300000`, `Received: 150002` (tests/product.test.ts:5).
 - Penyebab: `total()` di src/product.ts diubah menjadi `price + qty`.
 - Perbaikan: kembalikan menjadi `price * qty`. Hasil: 3 pass, 0 fail.
 
-### Kasus 2 - Type check gagal (commit d7ec38d, diperbaiki revert 5c7cb1d)
+### Kasus 2 - Type check gagal (commit 0aa7b01, diperbaiki revert 9067a62)
 
 - Bukti: `src/product.ts(20,59): error TS2322: Type 'string' is not assignable to type 'number'.`
 - Penyebab: `price: '150000'` (string) padahal `Product.price` bertipe number.
 - Perbaikan: hapus/ubah menjadi angka `150000`. Hasil: `tsc --noEmit` tanpa error.
 
-### Kasus 3 - Lint gagal (commit 520318c, diperbaiki revert 8c26320)
+### Kasus 3 - Lint gagal (commit 3cb405b, diperbaiki revert 4be9eb9)
 
 - Bukti: Biome `lint/correctness/noUnusedVariables` ("productName is unused") + error format (`const   productName="Keyboard"`).
 - Penyebab: variabel tidak terpakai dan format tidak rapi.
