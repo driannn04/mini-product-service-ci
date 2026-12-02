@@ -6,7 +6,7 @@ export type Product = {
 };
 
 export function total(price: number, qty: number): number {
-	return price + qty;
+	return price * qty;
 }
 
 export function formatRupiah(amount: number): string {
