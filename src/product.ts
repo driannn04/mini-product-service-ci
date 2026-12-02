@@ -1,8 +1,10 @@
 export type Product = {
-	id: number;
+	id: string;
 	name: string;
 	price: number;
-	stock: number;
+	category: string;
+	description: string;
+	imageUrl: string;
 };
 
 export function total(price: number, qty: number): number {
@@ -10,9 +12,9 @@ export function total(price: number, qty: number): number {
 }
 
 export function formatRupiah(amount: number): string {
-	return `Rp${amount.toLocaleString("id-ID")}`;
+	return `Rp ${amount.toLocaleString("id-ID")}`;
 }
 
-export function isInStock(product: Product): boolean {
-	return product.stock > 0;
+export function findProduct(list: Product[], id: string): Product | undefined {
+	return list.find((p) => p.id === id);
 }

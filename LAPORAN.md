@@ -43,19 +43,21 @@ Perbaikan: `.gitattributes` berisi `* text=auto eol=lf`.
 
 ## Bukti di GitHub Actions
 
-| Run | Branch | Hasil | Tautan |
-|---|---|---|---|
-| #1 | main | Berhasil (6 step hijau, 3 pass) | https://github.com/driannn04/mini-product-service-ci/actions/runs/46843160444 |
-| #2 | demo-gagal-test | Gagal di step "Jalankan pengujian" | https://github.com/driannn04/mini-product-service-ci/actions?query=branch%3Ademo-gagal-test |
-| #3 | demo-gagal-typecheck | Gagal di step "Periksa TypeScript" | https://github.com/driannn04/mini-product-service-ci/actions/runs/46844326436 |
-| #4 | demo-gagal-lint | Gagal di step "Periksa kualitas kode" | https://github.com/driannn04/mini-product-service-ci/actions?query=branch%3Ademo-gagal-lint |
+| Run | Branch               | Hasil                                 | Tautan                                                                                      |
+| --- | -------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------- |
+| #1  | main                 | Berhasil (6 step hijau, 3 pass)       | https://github.com/driannn04/mini-product-service-ci/actions/runs/46843160444               |
+| #2  | demo-gagal-test      | Gagal di step "Jalankan pengujian"    | https://github.com/driannn04/mini-product-service-ci/actions?query=branch%3Ademo-gagal-test |
+| #3  | demo-gagal-typecheck | Gagal di step "Periksa TypeScript"    | https://github.com/driannn04/mini-product-service-ci/actions/runs/46844326436               |
+| #4  | demo-gagal-lint      | Gagal di step "Periksa kualitas kode" | https://github.com/driannn04/mini-product-service-ci/actions?query=branch%3Ademo-gagal-lint |
 
 Run #5 sampai #7 adalah pemicu pull_request dari branch yang sama. Pull request tidak di-merge, sehingga main tetap berisi kode yang benar dan hijau.
 
 ### Kutipan log
+
 - Test: `Expected: 300000` / `Received: 150002` (tests/product.test.ts:5), `2 pass, 1 fail`.
 - Type check: `src/product.ts(20,59): error TS2322: Type 'string' is not assignable to type 'number'.`
 - Lint: `lint/correctness/noUnusedVariables` dan error format Biome (`Found 1 error. Found 1 warning.`).
 
 ### Catatan
+
 Saat satu step gagal, step sesudahnya dilewati dan job berstatus gagal. Perbaikan berupa kode yang benar di `main` (run #1 hijau); branch demo-gagal-* hanya simulasi.

@@ -1,19 +1,27 @@
 import { expect, test } from "bun:test";
-import { formatRupiah, isInStock, total } from "../src/product";
+import { findProduct, formatRupiah, total } from "../src/product";
+import { products } from "../src/products";
 
 test("total mengalikan harga dan jumlah", () => {
 	expect(total(150000, 2)).toBe(300000);
 });
 
 test("formatRupiah menambahkan prefix Rp", () => {
-	expect(formatRupiah(1000)).toContain("Rp");
+	expect(formatRupiah(1500000)).toContain("Rp");
 });
 
-test("isInStock true bila stok > 0", () => {
-	expect(isInStock({ id: 1, name: "Mouse", price: 75000, stock: 3 })).toBe(
-		true,
+test("findProduct mencari produk berdasarkan id", () => {
+	expect(findProduct(products, "PROD-001")?.name).toBe(
+		"Mechanical Keyboard Pro X",
 	);
-	expect(isInStock({ id: 2, name: "Mouse", price: 75000, stock: 0 })).toBe(
-		false,
-	);
+	expect(findProduct(products, "TIDAK-ADA")).toBeUndefined();
+});
+
+test("semua produk punya id unik dan harga angka positif", () => {
+	const ids = products.map((p) => p.id);
+	expect(new Set(ids).size).toBe(ids.length);
+	for (const p of products) {
+		expect(typeof p.price).toBe("number");
+		expect(p.price).toBeGreaterThan(0);
+	}
 });
